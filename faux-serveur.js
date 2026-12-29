@@ -171,6 +171,8 @@
   window.fetch = async (entree, options = {}) => {
     const url = String(entree?.url ?? entree);
     const racine = 'https://demo.invalid/v1';
+    // L'application vérifie sa connexion à la racine du site, qui n'existe pas chez l'hébergeur.
+    if (options.method === 'HEAD') return new Response(null, { status: 200 });
     if (!url.startsWith(racine)) return vraiFetch(entree, options);
     const chemin = url.slice(racine.length).split('?')[0];
     await new Promise((r) => setTimeout(r, 180 + Math.random() * 160));
