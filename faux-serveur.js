@@ -30,7 +30,7 @@
   const enLigne = (prix, jours) => [annonce('live', prix, { publishedAt: ilYA(jours) })];
   const villa = garder(logement(bien(['villa', 'salon2', 'cuisine2', 'chambre2'], '6 pièces à vendre, 320 m², Riviera Golf', '285000000.00', 'active', enLigne('285000000.00', 6), ilYA(0, 2)),
     true, '6', '320', '', 'Cocody, Riviera Golf', 'parking, security_guard, generator, air_conditioning',
-    "Villa contemporaine avec piscine et jardin, dans une rue calme de la Riviera Golf. Grand séjour ouvert sur la terrasse, cuisine équipée avec îlot, quatre chambres climatisées dont une suite. Garage pour deux voitures, groupe électrogène et gardien. Titre foncier disponible."));
+    "Villa contemporaine avec piscine et jardin, dans une rue calme de la Riviera Golf. Séjour en double hauteur baigné de lumière, grande cuisine équipée ouverte sur le jardin, quatre chambres climatisées dont une suite. Garage pour deux voitures, groupe électrogène et gardien. Titre foncier disponible."));
   const plateau = garder(logement(bien(['terrasse2', 'salon3'], '4 pièces à louer, 140 m², Plateau', '850000.00', 'active', enLigne('850000.00', 3), ilYA(1, 3)),
     false, '4', '140', '8', 'Plateau', 'elevator, parking, balcony, air_conditioning',
     "Appartement traversant au huitième étage, avec une grande terrasse et une vue dégagée sur la lagune. Séjour lumineux, trois chambres, cuisine séparée. À deux pas des bureaux du Plateau."));
@@ -38,7 +38,7 @@
     false, '3', '95', '2', 'Marcory, Zone 4', 'balcony, security_guard, air_conditioning, furnished',
     "Trois pièces meublé dans une petite résidence gardée. Deux chambres climatisées, séjour avec balcon, commerces et restaurants à pied."));
   garder(logement(bien(['studio'], 'Studio à louer, 32 m², Yopougon', '120000.00', 'draft', [], ilYA(5)),
-    false, '1', '32', '1', 'Yopougon, Maroc', 'air_conditioning', 'Studio lumineux avec coin bureau, salle de bain privée et entrée indépendante.'));
+    false, '1', '32', '1', 'Yopougon, Maroc', 'air_conditioning', 'Studio lumineux avec parquet, coin nuit et coin salon, salle de bain privée.'));
   const vendu = garder(bien(['cuisine3'], '3 pièces à vendre, 88 m², Bingerville', '47500000.00', 'sold', [annonce('sold', '47500000.00', { publishedAt: ilYA(16), soldAt: ilYA(2) })], ilYA(9)));
   logement(vendu, true, '3', '88', '1', 'Bingerville', 'parking, balcony', 'Trois pièces neuf avec cuisine équipée, dans une résidence récente de Bingerville.');
   Object.assign(vendu, { soldViaListingId: vendu.listings[0].id, soldPriceXof: '47500000.00', soldMarketplace: 'coinafrique' });
@@ -47,16 +47,16 @@
   const partout = (prix, jours) => ['coinafrique', 'fbm'].map((marketplace) => annonce('live', prix, { marketplace, publishedAt: ilYA(jours) }));
   const objet = (nom, title, prix, category, condition, brand, description, state, listings, date) =>
     garder(Object.assign(bien([nom], title, prix, state, listings, date), { category, condition, brand, description }));
-  objet('telephone', 'Smartphone 256 Go, bleu nuit', '215000.00', 'electronics', 'like_new', null,
-    "Smartphone 256 Go bleu nuit, triple appareil photo. Toujours porté avec une coque, écran sans rayure. Vendu avec sa boîte et son chargeur.", 'active', partout('215000.00', 1), ilYA(0, 0.5));
+  objet('canape', 'Canapé en velours camel', '180000.00', 'furniture', 'very_good', null,
+    "Canapé capitonné en velours camel, large et moelleux, vendu avec ses coussins. Très bon état, sans accroc. À récupérer à Cocody.", 'active', partout('180000.00', 1), ilYA(0, 0.5));
   objet('fauteuil', 'Fauteuil en velours moutarde', '95000.00', 'furniture', 'very_good', null,
-    "Fauteuil en velours moutarde, pieds en bois foncé. Très confortable, tissu sans accroc. À récupérer à Cocody.", 'active', partout('95000.00', 2), ilYA(0, 1));
-  objet('tele', 'Télé 55 pouces avec barre de son', '240000.00', 'electronics', 'very_good', null,
-    "Télé 55 pouces et sa barre de son. Image nette, télécommande fournie. Le meuble n'est pas compris. Essai possible sur place.", 'active', enLigne('240000.00', 4), ilYA(0, 5));
-  objet('table', 'Table en bois et 4 chaises vertes', '160000.00', 'furniture', 'good', null,
-    "Table en bois clair pour quatre à six personnes, avec ses quatre chaises vertes. Quelques petites marques d'usage sur le plateau.", 'draft', [], ilYA(2));
-  const enceintes = objet('enceinte', "Paire d'enceintes en bois", '75000.00', 'electronics', 'good', null,
-    "Paire d'enceintes en bois, son chaud et puissant. Câbles fournis.", 'sold',
+    "Fauteuil en velours moutarde, structure en bois foncé. Très confortable, tissu sans accroc. À récupérer à Cocody.", 'active', partout('95000.00', 2), ilYA(0, 1));
+  objet('tele', 'Télé 42 pouces, écran plat', '90000.00', 'electronics', 'very_good', null,
+    "Télé écran plat 42 pouces avec son pied. Image nette, télécommande fournie. Le meuble n'est pas compris. Essai possible sur place.", 'active', enLigne('90000.00', 4), ilYA(0, 5));
+  objet('table', 'Table en bois avec ses chaises', '160000.00', 'furniture', 'good', null,
+    "Grande table en bois massif pour six personnes, avec ses chaises à assise grise. Quelques petites marques d'usage sur le plateau.", 'draft', [], ilYA(2));
+  const enceintes = objet('enceinte', 'Enceinte en bois', '75000.00', 'electronics', 'good', null,
+    "Enceinte avec côtés en bois, son chaud et puissant. Câble fourni.", 'sold',
     [annonce('sold', '75000.00', { marketplace: 'fbm', publishedAt: ilYA(8), soldAt: ilYA(2, 4) }), annonce('delisted', '75000.00', { publishedAt: ilYA(8), delistedAt: ilYA(2, 3) })], ilYA(2, 3));
   Object.assign(enceintes, { soldViaListingId: enceintes.listings[0].id, soldPriceXof: '70000.00', soldMarketplace: 'fbm' });
 
@@ -74,7 +74,7 @@
     logement: {
       title: '4 pièces à vendre, 140 m², Cocody Angré',
       description:
-        "Séjour lumineux avec une grande baie vitrée et une vue dégagée sur la ville. Parquet clair, murs blancs, coin salon spacieux. Appartement en très bon état, prêt à habiter. Visite sur rendez-vous.",
+        "Séjour très lumineux avec de grandes fenêtres et une belle hauteur sous plafond. Parquet en bois, murs blancs, coin salon spacieux. Appartement en très bon état, prêt à habiter. Visite sur rendez-vous.",
       brand: null, category: 'realestate_sale', itemType: 'home', condition: 'very_good',
       attributes: { rooms: champ('4'), area_sqm: champ('140'), floor: champ('5'), location: champ('Cocody Angré'), features: champ('elevator, parking, balcony, security_guard, air_conditioning') },
       defects: [], price: '95000000.00',
@@ -82,12 +82,12 @@
       lowConfidenceFields: [], suggestedQuestion: null, etsyEligible: false,
     },
     objet: {
-      title: 'Canapé 3 places en tissu terracotta',
-      description: "Canapé 3 places en tissu terracotta, avec ses deux coussins. Assise large et moelleuse, pieds en bois foncé. Très bon état, sans tache visible. À récupérer à Cocody Angré.",
-      brand: null, category: 'furniture', itemType: 'sofa', condition: 'very_good',
-      attributes: { color_primary: champ('terracotta') },
-      defects: [], price: '180000.00',
-      priceLadder: { quick: '150000.00', market: '180000.00', patient: '210000.00', avgDaysToSell: null, confidence: 'medium' },
+      title: 'iPhone 15 bleu, 128 Go',
+      description: "iPhone 15 bleu, 128 Go, double appareil photo. Dos et contours sans rayure visible. Toujours porté avec une coque. Remise en main propre à Cocody Angré, essai possible sur place.",
+      brand: 'Apple', category: 'electronics', itemType: 'smartphone', condition: 'very_good',
+      attributes: { color_primary: champ('bleu') },
+      defects: [], price: '320000.00',
+      priceLadder: { quick: '290000.00', market: '320000.00', patient: '350000.00', avgDaysToSell: null, confidence: 'medium' },
       lowConfidenceFields: [], suggestedQuestion: null, etsyEligible: false,
     },
   };
@@ -117,7 +117,7 @@
         copyFields: [
           { label: 'Titre', value: b.title }, { label: 'Description', value: b.description }, { label: 'Prix', value: String(Math.round(Number(b.priceXof))) },
         ],
-        ...(facebook ? {} : { categorySteps: [immobilier(b) ? 'Immobilier' : 'Maison & Jardin'] }),
+        ...(facebook ? {} : { categorySteps: immobilier(b) ? ['Immobilier'] : b.category === 'electronics' ? ['Electronique'] : ['Pour la maison', 'Meubles'] }),
       },
     };
   };
