@@ -73,7 +73,24 @@ a,button{font:inherit;color:inherit}
 .etat li::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;margin-top:7px;background:var(--ink)}
 .etat .reste li::before{background:none;box-shadow:inset 0 0 0 2px var(--ink)}
 .fin .dans{display:grid;gap:28px;justify-items:start}
-.fin small{color:var(--ink);font-size:14px;max-width:46em}
+.fin small{color:#c9cdc4;font-size:14px;max-width:46em}
+
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.bouton.clair{background:none;box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}
+.legende{min-height:1.5em;font-weight:700;font-size:20px}
+.gains .dans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.gains p{font-size:20px;margin-top:20px;max-width:27em}
+.calcul{background:var(--ink);color:var(--paper);border-radius:34px;padding:clamp(24px,3.4vw,44px);display:grid;gap:26px}
+.calcul label{display:grid;gap:10px;font-size:17px}
+.calcul label span{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.calcul label output{font-weight:700;font-size:22px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.calcul input{width:100%;height:32px;margin:0;accent-color:var(--volt);cursor:pointer}
+.calcul .total{border-top:1px solid #fafbf633;padding-top:22px}
+.calcul .total b{display:block;color:var(--volt);font-size:clamp(34px,4.1vw,56px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.calcul small{color:#c9cdc4;font-size:14px;line-height:1.45}
+.recoit{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,6vw,96px);margin:clamp(28px,4vw,56px) 0 clamp(56px,7vw,96px)}
+.recoit li{border-top:1px solid #1012142e;padding:22px 0 26px}
+.recoit p{color:var(--gris);margin-top:6px;max-width:30em}
 
 .plein{position:fixed;inset:0;z-index:9;background:var(--ink);display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px)}
 .plein[hidden]{display:none}
@@ -96,7 +113,7 @@ a,button{font:inherit;color:inherit}
   .mur{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:42vw;gap:10px}
   .mur li{border-radius:20px}.mur span{font-size:15px;padding:9px 12px;left:8px;bottom:8px}
   .maison{grid-template-columns:minmax(0,1fr)}
-  .duo,.etat{grid-template-columns:minmax(0,1fr)}
+  .duo,.etat,.gains .dans,.recoit{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:420px){.cote{grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:18px;align-items:start}.cote img{border-radius:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bouton,.etapes li,.recit .vue img{transition:none}}
@@ -107,8 +124,8 @@ a,button{font:inherit;color:inherit}
   <div class="mots">
     <h1>Une photo, et c'est en vente.</h1>
     <p>Le canapé, le téléphone, et même l'appartement. Suuko écrit l'annonce, propose un prix et prépare tout pour chaque site. Le vendeur garde tout.</p>
-    <p class="indice large">Le téléphone est en marche : touchez-le.</p>
-    <button class="bouton petit" data-demo>Essayer l'application</button>
+    <div class="actions"><button class="bouton" data-film>Regarder une vente</button><button class="bouton clair petit" data-demo>Essayer moi-même</button></div>
+    <p class="legende large" aria-live="polite">Ou touchez le téléphone : c'est la vraie application.</p>
   </div>
   <div class="tel"><div class="vue"><img src="captures/annonces.jpg" alt="La liste des annonces dans Suuko : objets et logements en grandes photos avec leur prix"></div></div>
 </div></header>
@@ -151,8 +168,25 @@ a,button{font:inherit;color:inherit}
   </div>
 </div></section>
 
+<section class="bande volt gains"><div class="dans">
+  <div><h2>Chaque vendeur peut rapporter</h2><p>Les premières annonces sont gratuites, pour faire venir du monde. Ensuite le vendeur achète un paquet d'annonces ou prend un abonnement. Les deux formules sont déjà prévues dans l'application, en attente de vos prix.</p></div>
+  <form class="calcul" aria-label="Calculer un revenu mensuel">
+    <label><span>Vendeurs qui paient, par mois <output id="o1"></output></span><input id="v" type="range" min="10" max="3000" step="10" value="300"></label>
+    <label><span>Ce que chacun paie <output id="o2"></output></span><input id="x" type="range" min="500" max="10000" step="250" value="2000"></label>
+    <div class="total"><b id="t"></b>par mois</div>
+    <small>Une simple multiplication, avec vos chiffres. Ce n'est pas une prévision, et la part des magasins d'applications est à déduire.</small>
+  </form>
+</div></section>
+
 <section class="bande"><div class="dans">
-  <h2>Où en est l'application</h2>
+  <h2>Vous reprenez une application, pas une idée</h2>
+  <ul class="recoit">
+    <li><h3>L'application complète</h3><p>Appareil photo, annonces, prix, publication, visites, ventes, compte, réglages. En français et en anglais.</p></li>
+    <li><h3>Le serveur</h3><p>Comptes, annonces, photos et suivi des ventes : tout ce qui travaille derrière les écrans.</p></li>
+    <li><h3>Un code vérifié</h3><p>Plus de 800 tests automatiques contrôlent que rien ne casse quand on modifie quelque chose.</p></li>
+    <li><h3>Une base pour iPhone et Android</h3><p>Un seul code pour les deux. L'iPhone est le plus avancé, la version Android reste à préparer.</p></li>
+  </ul>
+  <h2>Où elle en est aujourd'hui</h2>
   <div class="etat">
     <div><h3>Déjà construit</h3><ul>
       <li>Tous les écrans de l'application, en français et en FCFA</li>
@@ -164,6 +198,7 @@ a,button{font:inherit;color:inherit}
       <li>Brancher l'IA qui lit les photos (dans la démo, le texte est écrit d'avance)</li>
       <li>Calculer les prix conseillés sur de vraies ventes (ceux de la démo sont des exemples)</li>
       <li>Relier les demandes de visite et prévenir le visiteur</li>
+      <li>Fixer vos prix et brancher le paiement</li>
       <li>Tester sur de vrais téléphones</li>
       <li>Mettre en ligne sur l'App Store</li>
     </ul></div>
@@ -171,28 +206,75 @@ a,button{font:inherit;color:inherit}
 </div></section>
 </main>
 
-<footer class="bande volt fin"><div class="dans">
-  <h2>Vendez l'iPhone. Ça prend une minute.</h2>
-  <a class="bouton large" href="#demo">Revenir au téléphone</a>
-  <button class="bouton petit" data-demo>Essayer l'application</button>
+<footer class="bande noir fin"><div class="dans">
+  <h2>Le prochain qui vend son iPhone à Abidjan le fait avec votre application.</h2>
+  <button class="bouton" data-film>Revoir la vente</button>
   <small>Suuko, Côte d'Ivoire. Les objets, les logements, les prix, les photos (Unsplash) et les demandes de visite montrés ici sont des exemples. Rien de ce que vous tapez dans la démo n'est envoyé.</small>
 </div></footer>
 
-<div class="plein" role="dialog" aria-modal="true" aria-label="Démonstration de Suuko" hidden><div><span>Annonces d'exemple</span><button>Fermer</button></div></div>
+<div class="plein" role="dialog" aria-modal="true" aria-label="Démonstration de Suuko" hidden><div><span aria-live="polite">Annonces d'exemple</span><button>Fermer</button></div></div>
 <script>
 {
-  const grand=matchMedia('(min-width:900px)'),plein=document.querySelector('.plein'),vue=document.querySelector('.vue'),fermer=plein.querySelector('button');
+  const grand=matchMedia('(min-width:900px)'),calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const plein=document.querySelector('.plein'),vue=document.querySelector('.vue'),fermer=plein.querySelector('button'),haut=document.querySelector('.haut');
   const cadre=()=>Object.assign(document.createElement('iframe'),{src:'application.html',title:'Suuko, démonstration'});
-  let retour;
-  const ouvrir=e=>{retour=e.currentTarget;if(!plein.querySelector('iframe'))plein.append(cadre());plein.hidden=false;document.body.classList.add('ouvert');fermer.focus()};
-  const quitter=()=>{plein.hidden=true;document.body.classList.remove('ouvert');retour?.focus?.()};
-  document.querySelectorAll('[data-demo]').forEach(b=>b.addEventListener('click',ouvrir));
-  vue.addEventListener('click',e=>{if(!grand.matches)ouvrir(e)});
+  const dire=t=>{document.querySelector('.legende').textContent=t;plein.querySelector('span').textContent=t};
+  const LIBRE="À vous : touchez le téléphone.";
+  let retour,film=0;
+  const neuf=()=>{const c=cadre();if(grand.matches)vue.replaceChildren(c);else{plein.querySelector('iframe')?.remove();plein.append(c)}return c};
+  const ouvrir=e=>{retour=e?.currentTarget;plein.hidden=false;document.body.classList.add('ouvert');fermer.focus()};
+  const quitter=()=>{film++;plein.hidden=true;document.body.classList.remove('ouvert');dire("Annonces d'exemple");retour?.focus?.()};
+  const essayer=e=>{film++;ouvrir(e);dire("Annonces d'exemple");if(!plein.querySelector('iframe'))neuf()};
+
+  // La vente qui se joue seule : elle appuie sur les vrais boutons de l'application.
+  const jouer=async e=>{
+    const moi=++film;
+    if(grand.matches){if(e)haut.scrollIntoView()}else ouvrir(e);
+    dire("On ouvre Suuko");
+    const c=neuf(),attendre=ms=>new Promise((ok,non)=>setTimeout(()=>film===moi?ok():non('stop'),ms));
+    const doc=()=>c.contentDocument;
+    const trouver=(t,tout)=>{
+      const vus=[...(doc()?.body?.querySelectorAll('[aria-label],div,span')??[])].filter(n=>{
+        const nom=(n.getAttribute('aria-label')??(n.childElementCount?'':n.textContent)).replace(/\s/g,' ');
+        return (tout?nom===t:nom.startsWith(t))&&n.getClientRects().length});
+      const bouton=n=>n.closest('[role=button],[role=radio],[role=tab],button,a');return vus.map(bouton).filter(Boolean).at(-1)??vus.at(-1)};
+    const doigt=async n=>{
+      const b=n.getBoundingClientRect(),d=doc().createElement('div');
+      d.style.cssText=`position:fixed;z-index:99999;pointer-events:none;width:64px;height:64px;border-radius:50%;left:${b.left+b.width/2-32}px;top:${b.top+b.height/2-32}px;background:#10121466;border:3px solid #fff;box-shadow:0 4px 18px #0006`;
+      doc().body.append(d);
+      if(!calme)d.animate([{transform:'scale(1.7)',opacity:0},{transform:'scale(1)',opacity:1,offset:.55},{transform:'scale(.72)',opacity:1,offset:.8},{transform:'scale(1.25)',opacity:0}],{duration:760,easing:'ease-out',fill:'forwards'});
+      await attendre(560);n.click();setTimeout(()=>d.remove(),calme?0:260)};
+    const toucher=async(t,{tout=false,apres=900,max=20000}={})=>{
+      for(let fin=Date.now()+max;;){const n=trouver(t,tout);if(n){n.scrollIntoView({block:'nearest'});await attendre(120);await doigt(n);await attendre(apres);return}
+        if(Date.now()>fin)throw Error('introuvable : '+t);await attendre(120)}};
+    try{
+      while(!trouver("Ouvrir l'appareil")&&!trouver('Prendre la photo'))await attendre(150);
+      // Dès qu'une vraie main touche l'écran, le film s'arrête et la laisse faire.
+      doc().addEventListener('pointerdown',ev=>{if(ev.isTrusted&&film===moi){film++;dire(LIBRE)}},true);
+      await attendre(700);
+      if(trouver("Ouvrir l'appareil"))await toucher("Ouvrir l'appareil",{apres:1300});
+      dire("On prend l'iPhone en photo");await attendre(700);await toucher('Prendre la photo',{apres:300});
+      dire("Suuko écrit l'annonce");while(!trouver("C'est bon"))await attendre(150);await attendre(2400);
+      dire("On choisit son prix");await toucher('320 000');await toucher('Vendre vite',{apres:900});await toucher('Prix maximum',{apres:1100});await toucher('Fixer à',{apres:1100});
+      dire("On publie sur deux sites");await toucher("C'est bon",{apres:1700});await toucher('Publier à',{apres:1500});await toucher("J'ai publié",{apres:1500});await toucher("J'ai publié",{apres:1500});await toucher('Terminé',{apres:1000});
+      dire("L'annonce est en ligne");await toucher('Annonces',{tout:true,apres:1900});await toucher('iPhone 15',{apres:1800});
+      dire("Un acheteur l'a pris");await toucher("C'est vendu !",{apres:900});await toucher('Marquer comme vendu',{apres:300});
+      dire("Vendu : 350 000 FCFA. À vous d'essayer.");
+    }catch(x){if(x!=='stop'){console.warn(x);dire(LIBRE)}}
+  };
+  document.querySelectorAll('[data-film]').forEach(b=>b.addEventListener('click',jouer));
+  document.querySelectorAll('[data-demo]').forEach(b=>b.addEventListener('click',essayer));
+  vue.addEventListener('click',e=>{if(!grand.matches)essayer(e)});
   fermer.addEventListener('click',quitter);
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!plein.hidden)quitter()});
   // Sur grand écran l'application tourne dans le téléphone ; sur mobile elle s'ouvre en plein écran.
-  const poser=()=>{if(grand.matches&&!vue.querySelector('iframe')){vue.replaceChildren(cadre())}if(grand.matches)quitter()};
+  const poser=()=>{if(!grand.matches)return;if(!plein.hidden)quitter();if(!vue.querySelector('iframe')){if(calme)neuf();else jouer()}};
   grand.addEventListener('change',poser);poser();
+
+  // Revenu : vendeurs × prix, rien d'autre.
+  const el=i=>document.getElementById(i),fr=n=>n.toLocaleString('fr-FR').replace(/\s/g,'\u00a0');
+  const compter=()=>{const v=+el('v').value,x=+el('x').value;el('o1').textContent=fr(v);el('o2').textContent=fr(x)+'\u00a0FCFA';el('t').textContent=fr(v*x)+'\u00a0FCFA'};
+  el('v').addEventListener('input',compter);el('x').addEventListener('input',compter);compter();
   // Le téléphone du récit montre l'écran de l'étape qu'on est en train de lire.
   const pas=[...document.querySelectorAll('.etapes li')],ecrans=document.querySelectorAll('.recit .vue img');
   const montrer=n=>{pas.forEach((e,i)=>e.classList.toggle('la',i===n));ecrans.forEach((e,i)=>e.classList.toggle('la',i===n))};
