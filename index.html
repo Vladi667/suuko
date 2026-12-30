@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Suuko, l'application</title>
-<meta name="claude:search" content="Page de présentation de Suuko, une application mobile en français pour vendre ou louer son logement soi-même en Côte d'Ivoire. On y essaie la vraie application dans un téléphone, on suit les étapes en images, de la photo à la visite, et on voit ce qui est prêt et ce qui reste à faire. Grands aplats vert vif, noir et blanc.">
-<meta name="description" content="Vendez ou louez votre logement vous-même. Essayez l'application Suuko en direct.">
+<meta name="claude:search" content="Page de présentation de Suuko, une application mobile en français pour vendre ses objets et vendre ou louer son logement soi-même en Côte d'Ivoire. On y essaie la vraie application dans un téléphone, on suit la vente d'un canapé écran par écran, puis la visite d'un logement, et on voit ce qui est prêt et ce qui reste à faire. Grands aplats vert vif, noir et blanc.">
+<meta name="description" content="Canapé, téléphone, appartement : une photo, et c'est en vente. Essayez l'application Suuko en direct.">
 <meta name="robots" content="noindex">
-<meta property="og:title" content="Suuko : vendez ou louez votre logement vous-même"><meta property="og:description" content="Essayez l'application en direct."><meta property="og:type" content="website">
+<meta property="og:title" content="Suuko : une photo, et c'est en vente"><meta property="og:description" content="Canapé, téléphone, appartement. Essayez l'application en direct."><meta property="og:type" content="website">
 <meta property="og:url" content="https://vladi667.github.io/suuko/"><meta property="og:image" content="https://vladi667.github.io/suuko/apercu.jpg"><meta name="twitter:card" content="summary_large_image">
 <style>
 @font-face{font-family:Rubik;font-weight:400;font-display:swap;src:url(fichiers/Rubik_400Regular.77e1892c02dc223f0f258e5038423318.ttf)}
@@ -15,7 +15,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;color-scheme:light}
 body.ouvert{overflow:hidden}
 h1,h2,h3,p,ol,ul{margin:0;padding:0}
-h1{font-size:clamp(40px,5.4vw,72px);line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(52px,7.4vw,104px);line-height:.95;letter-spacing:-.03em;text-wrap:balance}
 h2{font-size:clamp(32px,4vw,52px);line-height:1.05;letter-spacing:-.025em;text-wrap:balance;max-width:17em}
 h3{font-size:22px;line-height:1.2;letter-spacing:-.01em}
 .bande{padding:clamp(56px,8vw,112px) max(5vw,20px)}
@@ -39,15 +39,34 @@ a,button{font:inherit;color:inherit}
 .vue iframe{display:block;width:390px;height:844px;border:0;transform:scale(.8);transform-origin:0 0}
 .vue img{display:block;width:100%;height:100%;object-fit:cover}
 
-.etapes{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:clamp(32px,5vw,64px)}
-.etapes img{display:block;width:100%;aspect-ratio:390/700;object-fit:cover;object-position:var(--p,bottom);border-radius:28px;box-shadow:0 0 0 1px #10121417,0 20px 40px -24px #10121466;margin-bottom:20px}
-.etapes p{color:var(--gris);margin-top:6px}
+.recit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,8vw,140px)}
+.recit .tel{position:sticky;top:max(24px,calc(50vh - 349px));align-self:start}
+.recit .vue img{position:absolute;inset:0;opacity:0;transition:opacity .35s ease-out}
+.recit .vue img.la{opacity:1}
+.etapes{list-style:none}
+.etapes li{min-height:62vh;display:flex;flex-direction:column;justify-content:center;opacity:.42;transition:opacity .35s ease-out}
+.etapes li.la{opacity:1}
+.etapes h3{font-size:clamp(32px,3.6vw,50px);line-height:1.05;letter-spacing:-.025em}
+.etapes p{color:#c9cdc4;margin-top:14px;font-size:20px;max-width:25em}
+.etapes img{display:none}
 
+.mur{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,20vw,250px);gap:14px;margin-top:clamp(28px,4vw,56px)}
+.mur li{position:relative;border-radius:26px;overflow:hidden;background:#e9e9e4}
+.mur .gros{grid-column:span 2;grid-row:span 2}
+.mur .haute{grid-row:span 2}
+.mur img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--p,center)}
+.mur span{position:absolute;left:12px;bottom:12px;background:var(--ink);color:var(--paper);font-weight:700;font-size:17px;line-height:1;border-radius:99px;padding:11px 15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mur .pris span{background:var(--volt);color:var(--ink)}
+.mur .gros span{font-size:clamp(17px,2.4vw,30px);padding:.6em .8em}
+
+.maison{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,6vw,96px);align-items:center}
+.maison>img{display:block;width:100%;aspect-ratio:1/1.05;object-fit:cover;border-radius:34px}
+.maison p{font-size:20px;margin-top:20px;max-width:26em}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,96px);margin-top:clamp(32px,5vw,64px)}
 .cote{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:28px;align-items:center}
-.cote img{display:block;width:100%;border-radius:30px}
+.cote img{display:block;width:100%;border-radius:30px;box-shadow:0 0 0 1px #1012141f,0 24px 40px -24px #10121466}
 .cote ul,.etat ul{list-style:none;display:grid;gap:12px;margin-top:16px}
-.cote li{color:#c9cdc4}
+.cote li{color:var(--gris)}
 
 .etat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,96px);margin-top:clamp(28px,4vw,56px)}
 .etat li{padding-block:14px;border-top:1px solid #1012142e;display:flex;gap:12px}
@@ -69,41 +88,66 @@ a,button{font:inherit;color:inherit}
   .haut .tel{margin:8px auto 0;border-radius:44px 44px 0 0;padding-bottom:0;box-shadow:none;cursor:pointer;border:0}
   .haut .vue{border-radius:34px 34px 0 0;width:min(300px,74vw);height:400px}
   .haut .vue img{object-position:top}
-  .etapes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:20px;margin-inline:calc(max(5vw,20px)*-1);padding:0 max(5vw,20px) 28px;scroll-padding-inline:max(5vw,20px)}
-  .etapes li{flex:0 0 min(270px,74vw);scroll-snap-align:start}
+  .recit{display:block}.recit>.tel{display:none}
+  .etapes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:20px;margin:32px calc(max(5vw,20px)*-1) 0;padding:0 max(5vw,20px) 12px;scroll-padding-inline:max(5vw,20px)}
+  .etapes li{flex:0 0 min(280px,76vw);scroll-snap-align:start;min-height:0;display:block;opacity:1}
+  .etapes img{display:block;width:100%;aspect-ratio:390/720;object-fit:cover;object-position:var(--p,bottom);border-radius:28px;margin-bottom:20px}
+  .etapes h3{font-size:26px}.etapes p{font-size:17px;margin-top:8px}
+  .mur{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:42vw;gap:10px}
+  .mur li{border-radius:20px}.mur span{font-size:15px;padding:9px 12px;left:8px;bottom:8px}
+  .maison{grid-template-columns:minmax(0,1fr)}
   .duo,.etat{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:420px){.cote{grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:18px;align-items:start}.cote img{border-radius:18px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bouton{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bouton,.etapes li,.recit .vue img{transition:none}}
 </style></head><body>
 
 <header class="bande volt haut" id="demo"><div class="dans">
   <div class="marque">Suuko.</div>
   <div class="mots">
-    <h1>Vendez ou louez votre logement vous-même.</h1>
-    <p>Une photo du salon, et l'annonce se prépare. Les visiteurs choisissent leur créneau. Pas d'agence, pas de commission.</p>
+    <h1>Une photo, et c'est en vente.</h1>
+    <p>Le canapé, le téléphone, et même l'appartement. Suuko écrit l'annonce, propose un prix et prépare tout pour chaque site. Le vendeur garde tout.</p>
     <p class="indice large">Le téléphone est en marche : touchez-le.</p>
     <button class="bouton petit" data-demo>Essayer l'application</button>
   </div>
-  <div class="tel"><div class="vue"><img src="captures/annonces.jpg" alt="La liste des logements dans Suuko, chacun en grande photo avec son prix"></div></div>
+  <div class="tel"><div class="vue"><img src="captures/annonces.jpg" alt="La liste des annonces dans Suuko : objets et logements en grandes photos avec leur prix"></div></div>
 </div></header>
 
 <main>
 <section class="bande"><div class="dans">
-  <h2>De la photo à la visite, dans la même application</h2>
-  <ol class="etapes" tabindex="0" aria-label="Les étapes en images">
-    <li><img src="captures/photo.jpg" alt="Appareil photo ouvert sur un salon"><h3>On photographie</h3><p>Le salon d'abord, puis les autres pièces.</p></li>
-    <li><img src="captures/annonce.jpg" alt="Annonce préparée avec titre, prix et équipements"><h3>L'annonce se prépare</h3><p>Titre, description, pièces, surface, équipements. Tout se corrige d'un toucher.</p></li>
-    <li style="--p:top"><img src="captures/publier.jpg" alt="Textes prêts à copier pour CoinAfrique"><h3>On publie</h3><p>Suuko donne les textes prêts à coller sur CoinAfrique et guide le vendeur.</p></li>
-    <li style="--p:top"><img src="captures/fiche.jpg" alt="Fiche d'une villa avec photos, prix et prix au mètre carré"><h3>On suit</h3><p>Prix, photos, demandes de visite, et retrait de l'annonce une fois le logement pris.</p></li>
-  </ol>
+  <h2>Ce qui dort chez vous a un prix</h2>
+  <ul class="mur" aria-label="Exemples d'objets en vente">
+    <li class="gros"><img src="images/canape.jpg" alt="Canapé terracotta trois places" style="--p:50% 58%"><span>180 000 FCFA</span></li>
+    <li class="haute"><img src="images/telephone.jpg" alt="Smartphone bleu nuit"><span>215 000 FCFA</span></li>
+    <li><img src="images/tele.jpg" alt="Télé 55 pouces" style="--p:50% 45%"><span>240 000 FCFA</span></li>
+    <li class="pris"><img src="images/enceinte.jpg" alt="Paire d'enceintes en bois, vendue" style="--p:50% 48%"><span>Vendu</span></li>
+    <li class="gros"><img src="images/table.jpg" alt="Table en bois et quatre chaises vertes" style="--p:50% 70%"><span>160 000 FCFA</span></li>
+    <li class="gros"><img src="images/fauteuil.jpg" alt="Fauteuil moutarde" style="--p:50% 60%"><span>95 000 FCFA</span></li>
+  </ul>
 </div></section>
 
 <section class="bande noir"><div class="dans">
-  <h2>Le propriétaire et le visiteur se parlent sans intermédiaire</h2>
+  <h2>Un canapé, de la photo à l'argent</h2>
+  <div class="recit">
+    <ol class="etapes" tabindex="0" aria-label="Les étapes en images">
+      <li style="--p:bottom"><img src="captures/objet-photo.jpg" alt="Appareil photo ouvert sur un canapé" loading="lazy"><h3>On vise</h3><p>Objet ou logement, on choisit et on prend la photo. C'est le seul effort.</p></li>
+      <li style="--p:bottom"><img src="captures/objet-annonce.jpg" alt="Annonce d'un canapé préparée avec titre, prix et description" loading="lazy"><h3>L'annonce est écrite</h3><p>Titre, état, catégorie, description. Tout se corrige d'un toucher.</p></li>
+      <li style="--p:bottom"><img src="captures/objet-prix.jpg" alt="Trois prix proposés pour le canapé" loading="lazy"><h3>On choisit son prix</h3><p>Vendre vite, au juste prix, ou viser plus haut. Le chiffre bouge sous le doigt.</p></li>
+      <li style="--p:top"><img src="captures/objet-publier.jpg" alt="Textes prêts à copier pour CoinAfrique" loading="lazy"><h3>On publie sur plusieurs sites</h3><p>CoinAfrique, puis Facebook Marketplace : les textes sont prêts à coller, Suuko guide pas à pas.</p></li>
+      <li style="--p:top"><img src="captures/objet-vendu.jpg" alt="Écran Vendu avec le montant de la vente" loading="lazy"><h3>C'est vendu !</h3><p>Le montant s'affiche en grand, et Suuko rappelle où retirer l'annonce pour ne plus être dérangé.</p></li>
+    </ol>
+    <div class="tel" aria-hidden="true"><div class="vue"><img src="captures/objet-photo.jpg" alt=""><img src="captures/objet-annonce.jpg" alt=""><img src="captures/objet-prix.jpg" alt=""><img src="captures/objet-publier.jpg" alt=""><img src="captures/objet-vendu.jpg" alt=""></div></div>
+  </div>
+</div></section>
+
+<section class="bande"><div class="dans">
+  <div class="maison">
+    <img src="images/villa.jpg" alt="Villa contemporaine avec piscine" loading="lazy">
+    <div><h2>Et même la maison</h2><p>À vendre ou à louer, le logement a sa fiche : pièces, surface, équipements, prix au mètre carré. Les visiteurs réservent leur créneau. Pas d'agence, pas de commission.</p></div>
+  </div>
   <div class="duo">
-    <div class="cote"><img src="captures/visites.jpg" alt="Demandes de visite reçues par le propriétaire"><div><h3>Le propriétaire</h3><ul><li>voit qui veut visiter, et quand</li><li>accepte d'un toucher</li><li>change son prix à tout moment</li><li>garde toute la vente pour lui</li></ul></div></div>
-    <div class="cote"><img src="captures/visiteur.jpg" alt="Choix d'un jour et d'une heure de visite"><div><h3>Le visiteur</h3><ul><li>voit de vraies photos et le prix au m²</li><li>choisit le jour et l'heure</li><li>donne son nom, sans créer de compte</li><li>traite avec le propriétaire</li></ul></div></div>
+    <div class="cote"><img src="captures/visites.jpg" alt="Demandes de visite reçues par le propriétaire" loading="lazy"><div><h3>Le propriétaire</h3><ul><li>voit qui veut visiter, et quand</li><li>accepte d'un toucher</li><li>change son prix à tout moment</li></ul></div></div>
+    <div class="cote"><img src="captures/visiteur.jpg" alt="Choix d'un jour et d'une heure de visite" loading="lazy"><div><h3>Le visiteur</h3><ul><li>choisit le jour et l'heure</li><li>donne son nom, sans créer de compte</li><li>traite avec le propriétaire</li></ul></div></div>
   </div>
 </div></section>
 
@@ -112,12 +156,13 @@ a,button{font:inherit;color:inherit}
   <div class="etat">
     <div><h3>Déjà construit</h3><ul>
       <li>Tous les écrans de l'application, en français et en FCFA</li>
-      <li>Les logements à vendre ou à louer, et les objets</li>
-      <li>La préparation et la publication guidée sur CoinAfrique</li>
-      <li>Le suivi : prix, retrait partout, vente conclue</li>
+      <li>Les objets, et les logements à vendre ou à louer</li>
+      <li>La publication guidée sur CoinAfrique, et sur Facebook Marketplace pour les objets</li>
+      <li>Le suivi : changement de prix, retrait des annonces, vente conclue</li>
     </ul></div>
     <div class="reste"><h3>À finir avant le lancement</h3><ul>
       <li>Brancher l'IA qui lit les photos (dans la démo, le texte est écrit d'avance)</li>
+      <li>Calculer les prix conseillés sur de vraies ventes (ceux de la démo sont des exemples)</li>
       <li>Relier les demandes de visite et prévenir le visiteur</li>
       <li>Tester sur de vrais téléphones</li>
       <li>Mettre en ligne sur l'App Store</li>
@@ -127,13 +172,13 @@ a,button{font:inherit;color:inherit}
 </main>
 
 <footer class="bande volt fin"><div class="dans">
-  <h2>Publiez un logement, puis demandez une visite. Ça prend deux minutes.</h2>
+  <h2>Vendez le canapé. Ça prend une minute.</h2>
   <a class="bouton large" href="#demo">Revenir au téléphone</a>
   <button class="bouton petit" data-demo>Essayer l'application</button>
-  <small>Suuko, Côte d'Ivoire. Les logements, les prix, les images et les demandes de visite montrés ici sont des exemples. Rien de ce que vous tapez dans la démo n'est envoyé.</small>
+  <small>Suuko, Côte d'Ivoire. Les objets, les logements, les prix, les images et les demandes de visite montrés ici sont des exemples. Rien de ce que vous tapez dans la démo n'est envoyé.</small>
 </div></footer>
 
-<div class="plein" role="dialog" aria-modal="true" aria-label="Démonstration de Suuko" hidden><div><span>Logements d'exemple</span><button>Fermer</button></div></div>
+<div class="plein" role="dialog" aria-modal="true" aria-label="Démonstration de Suuko" hidden><div><span>Annonces d'exemple</span><button>Fermer</button></div></div>
 <script>
 {
   const grand=matchMedia('(min-width:900px)'),plein=document.querySelector('.plein'),vue=document.querySelector('.vue'),fermer=plein.querySelector('button');
@@ -148,5 +193,10 @@ a,button{font:inherit;color:inherit}
   // Sur grand écran l'application tourne dans le téléphone ; sur mobile elle s'ouvre en plein écran.
   const poser=()=>{if(grand.matches&&!vue.querySelector('iframe')){vue.replaceChildren(cadre())}if(grand.matches)quitter()};
   grand.addEventListener('change',poser);poser();
+  // Le téléphone du récit montre l'écran de l'étape qu'on est en train de lire.
+  const pas=[...document.querySelectorAll('.etapes li')],ecrans=document.querySelectorAll('.recit .vue img');
+  const montrer=n=>{pas.forEach((e,i)=>e.classList.toggle('la',i===n));ecrans.forEach((e,i)=>e.classList.toggle('la',i===n))};
+  montrer(0);
+  const oeil=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting)montrer(pas.indexOf(e.target))}),{rootMargin:'-50% 0px -50% 0px'});pas.forEach(e=>oeil.observe(e));
 }
 </script></body></html>

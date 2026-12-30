@@ -43,6 +43,23 @@
   logement(vendu, true, '3', '88', '1', 'Bingerville', 'parking, balcony', 'Trois pièces neuf avec cuisine équipée, dans une résidence récente de Bingerville.');
   Object.assign(vendu, { soldViaListingId: vendu.listings[0].id, soldPriceXof: '47500000.00', soldMarketplace: 'coinafrique' });
 
+  // ---- Objets (exemples)
+  const partout = (prix, jours) => ['coinafrique', 'fbm'].map((marketplace) => annonce('live', prix, { marketplace, publishedAt: ilYA(jours) }));
+  const objet = (nom, title, prix, category, condition, brand, description, state, listings, date) =>
+    garder(Object.assign(bien([nom], title, prix, state, listings, date), { category, condition, brand, description }));
+  objet('telephone', 'Smartphone 256 Go, bleu nuit', '215000.00', 'electronics', 'like_new', null,
+    "Smartphone 256 Go bleu nuit, triple appareil photo. Toujours porté avec une coque, écran sans rayure. Vendu avec sa boîte et son chargeur.", 'active', partout('215000.00', 1), ilYA(0, 0.5));
+  objet('fauteuil', 'Fauteuil en velours moutarde', '95000.00', 'furniture', 'very_good', null,
+    "Fauteuil en velours moutarde, pieds en bois foncé. Très confortable, tissu sans accroc. À récupérer à Cocody.", 'active', partout('95000.00', 2), ilYA(0, 1));
+  objet('tele', 'Télé 55 pouces avec barre de son', '240000.00', 'electronics', 'very_good', null,
+    "Télé 55 pouces et sa barre de son. Image nette, télécommande fournie. Le meuble n'est pas compris. Essai possible sur place.", 'active', enLigne('240000.00', 4), ilYA(0, 5));
+  objet('table', 'Table en bois et 4 chaises vertes', '160000.00', 'furniture', 'good', null,
+    "Table en bois clair pour quatre à six personnes, avec ses quatre chaises vertes. Quelques petites marques d'usage sur le plateau.", 'draft', [], ilYA(2));
+  const enceintes = objet('enceinte', "Paire d'enceintes en bois", '75000.00', 'electronics', 'good', null,
+    "Paire d'enceintes en bois, son chaud et puissant. Câbles fournis.", 'sold',
+    [annonce('sold', '75000.00', { marketplace: 'fbm', publishedAt: ilYA(8), soldAt: ilYA(2, 4) }), annonce('delisted', '75000.00', { publishedAt: ilYA(8), delistedAt: ilYA(2, 3) })], ilYA(2, 3));
+  Object.assign(enceintes, { soldViaListingId: enceintes.listings[0].id, soldPriceXof: '70000.00', soldMarketplace: 'fbm' });
+
   // ---- Demandes de visite (exemples)
   const creneau = (jours, heure) => { const d = new Date(); d.setDate(d.getDate() + jours); d.setHours(heure, 0, 0, 0); return d.toISOString(); };
   const visite = (bienId, name, slotAt, state = 'asked') => ({ id: uid(), bienId, name, slotAt, state });
@@ -65,12 +82,12 @@
       lowConfidenceFields: [], suggestedQuestion: null, etsyEligible: false,
     },
     objet: {
-      title: 'Canapé 3 places en tissu gris clair',
-      description: 'Canapé 3 places en tissu gris clair, assise large et confortable. Très bon état, sans tache visible. À récupérer à Cocody Angré.',
+      title: 'Canapé 3 places en tissu terracotta',
+      description: "Canapé 3 places en tissu terracotta, avec ses deux coussins. Assise large et moelleuse, pieds en bois foncé. Très bon état, sans tache visible. À récupérer à Cocody Angré.",
       brand: null, category: 'furniture', itemType: 'sofa', condition: 'very_good',
-      attributes: { color_primary: champ('gris clair') },
+      attributes: { color_primary: champ('terracotta') },
       defects: [], price: '180000.00',
-      priceLadder: { quick: '150000.00', market: '180000.00', patient: '210000.00', avgDaysToSell: null, confidence: 'low' },
+      priceLadder: { quick: '150000.00', market: '180000.00', patient: '210000.00', avgDaysToSell: null, confidence: 'medium' },
       lowConfidenceFields: [], suggestedQuestion: null, etsyEligible: false,
     },
   };
@@ -81,6 +98,13 @@
   const immobilier = (b) => String(b.category).startsWith('realestate');
   const fiche = (b, listing) => {
     const facebook = listing.marketplace === 'fbm';
+    if (listing.state === 'delist_pending') return {
+      id: listing.deviceTaskId, kind: 'assist_delist', state: 'created', expiresAt: ilYA(-7),
+      payload: {
+        deepLink: facebook ? 'https://www.facebook.com/marketplace/you/selling' : 'https://ci.coinafrique.com', clipboardText: '', photoIds: [],
+        checklist: ['Ouvrez votre annonce', "Marquez-la comme vendue ou supprimez-la"],
+      },
+    };
     return {
       id: uid(), kind: 'assist_publish', state: 'created', expiresAt: ilYA(-7),
       payload: {
@@ -151,14 +175,14 @@
     }],
     ['POST', /^\/items\/([^/]+)\/mark-sold$/, (corps, id) => {
       const b = trouver(id); const l = b.listings.find((x) => x.id === corps?.listingId) ?? b.listings.find((x) => x.state === 'live') ?? b.listings[0];
-      b.listings.forEach((x) => Object.assign(x, x === l ? { state: 'sold', soldAt: maintenant() } : { state: 'delisted', delistedAt: maintenant() }));
+      b.listings.forEach((x) => Object.assign(x, x === l ? { state: 'sold', soldAt: maintenant() } : { state: 'delist_pending', deviceTaskId: uid() }));
       touche(b, { state: 'sold', soldViaListingId: l?.id ?? null, soldPriceXof: corps?.salePriceXof ?? b.priceXof, soldMarketplace: l?.marketplace ?? null });
       return { item: b, outcome: 'accepted', delistCount: b.listings.length - 1 };
     }],
     ['GET', /^\/items\/([^/]+)\/sale-receipt$/, (_, id) => {
       const b = trouver(id); const l = b.listings.find((x) => x.state === 'sold');
       return { itemId: b.id, title: b.title, soldMarketplace: b.soldMarketplace, salePriceXof: b.soldPriceXof, soldAt: l?.soldAt ?? b.updatedAt, firstSale: false,
-        delists: b.listings.filter((x) => x !== l).map((x) => ({ listingId: x.id, marketplace: x.marketplace, phase: 'removed', removedAt: x.delistedAt, deviceTaskId: null })) };
+        delists: b.listings.filter((x) => x !== l).map((x) => ({ listingId: x.id, marketplace: x.marketplace, phase: x.state === 'delist_pending' ? 'needs_confirmation' : 'removed', removedAt: x.delistedAt, deviceTaskId: x.state === 'delist_pending' ? x.deviceTaskId : null })) };
     }],
     ['GET', /^\/credits$/, () => ({ balance: credits, ledger: { data: [], nextCursor: null }, unlimitedTierId: null })],
     ['GET', /^\/me$/, () => ({ id: 'demo', email: 'demo@suuko.example', locale: 'fr-CI', country: 'CI', city: ville, plan: 'free', creditBalance: credits })],
