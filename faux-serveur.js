@@ -45,8 +45,16 @@
 
   // ---- Objets (exemples)
   const partout = (prix, jours) => ['coinafrique', 'fbm'].map((marketplace) => annonce('live', prix, { marketplace, publishedAt: ilYA(jours) }));
-  const objet = (nom, title, prix, category, condition, brand, description, state, listings, date) =>
-    garder(Object.assign(bien([nom], title, prix, state, listings, date), { category, condition, brand, description }));
+  // L'objet que l'on va vendre (la page le choisit par le nom de la fenêtre) n'est pas déjà dans la liste.
+  const aVendre = ['telephone', 'canape', 'fauteuil', 'tele', 'table', 'enceinte'].includes(window.name) ? window.name : 'telephone';
+  const modeles = {};
+  const objet = (nom, title, prix, category, condition, brand, description, state, listings, date) => {
+    modeles[nom] = { title, prix, category, condition, brand, description };
+    const b = Object.assign(bien([nom], title, prix, state, listings, date), { category, condition, brand, description });
+    return nom === aVendre ? b : garder(b);
+  };
+  objet('telephone', 'iPhone 15 bleu, 128 Go', '320000.00', 'electronics', 'very_good', 'Apple',
+    "iPhone 15 bleu, 128 Go, double appareil photo. Dos et contours sans rayure visible. Toujours porté avec une coque. Remise en main propre à Cocody Angré, essai possible sur place.", 'active', partout('320000.00', 1), ilYA(0, 0.2));
   objet('canape', 'Canapé en velours camel', '180000.00', 'furniture', 'very_good', null,
     "Canapé capitonné en velours camel, large et moelleux, vendu avec ses coussins. Très bon état, sans accroc. À récupérer à Cocody.", 'active', partout('180000.00', 1), ilYA(0, 0.5));
   objet('fauteuil', 'Fauteuil en velours moutarde', '95000.00', 'furniture', 'very_good', null,
@@ -70,6 +78,7 @@
   const publique = ({ bienId: _, ...v }) => v;
   const avecDemandes = (b) => ({ ...b, visitRequests: visites.filter((v) => v.bienId === b.id && v.state === 'asked').length });
 
+  const autour = (prix, part) => `${Math.round((prix * part) / 5000) * 5000}.00`;
   const brouillons = {
     logement: {
       title: '4 pièces à vendre, 140 m², Cocody Angré',
@@ -81,15 +90,12 @@
       priceLadder: { quick: '95000000.00', market: '95000000.00', patient: '95000000.00', avgDaysToSell: null, confidence: 'low' },
       lowConfidenceFields: [], suggestedQuestion: null, etsyEligible: false,
     },
-    objet: {
-      title: 'iPhone 15 bleu, 128 Go',
-      description: "iPhone 15 bleu, 128 Go, double appareil photo. Dos et contours sans rayure visible. Toujours porté avec une coque. Remise en main propre à Cocody Angré, essai possible sur place.",
-      brand: 'Apple', category: 'electronics', itemType: 'smartphone', condition: 'very_good',
-      attributes: { color_primary: champ('bleu') },
-      defects: [], price: '320000.00',
-      priceLadder: { quick: '290000.00', market: '320000.00', patient: '350000.00', avgDaysToSell: null, confidence: 'medium' },
+    objet: (({ title, prix, category, condition, brand, description }) => ({
+      title, description, brand, category, itemType: aVendre, condition, attributes: {}, defects: [], price: prix,
+      // Trois prix d'exemple, autour du prix du modèle.
+      priceLadder: { quick: autour(prix, 0.9), market: prix, patient: autour(prix, 1.1), avgDaysToSell: null, confidence: 'medium' },
       lowConfidenceFields: [], suggestedQuestion: null, etsyEligible: false,
-    },
+    }))(modeles[aVendre]),
   };
   const demandes = new Map();
   let credits = 5;
@@ -212,6 +218,7 @@
   };
 
   window.SUUKO_DEMO = {
+    aVendre,
     image,
     photoEnvoyee(url, uri) { for (const b of biens.values()) for (const p of b.photos) if (url === `demo:${p.id}`) p.url = uri; },
   };
